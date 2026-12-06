@@ -5,6 +5,7 @@ Public screenshots were captured on 4 December 2026 in an isolated, signed-out b
 | File | Public page |
 | --- | --- |
 | paisa.webp | [Paisa](https://expense-tracker-dun-iota-50.vercel.app) |
+| ops-review.webp | [Ops Review](https://ops-review-dev-antagonist-ghafgfdxesddgrbn.centralindia-01.azurewebsites.net/) with a synthetic ticket log |
 | drift-sign-in.webp | Signed-out browser capture of the [Digital Drift sign-in redesign](https://github.com/Antagonist01/DigitalDrift_V1.000.0/pull/1) |
 | tindog.webp | [TinDog](https://antagonist01.github.io/TinDog/) |
 | move-it.webp | [Move It](https://antagonist01.github.io/Move-IT/) |

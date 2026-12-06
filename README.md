@@ -50,7 +50,7 @@ By **Codex (GPT-6; reasoning: not exposed)**.
 
 ## Public project archive and design refresh
 
-The archive contains ten smaller projects and four earlier portfolio demos with screenshots, short descriptions, public source links and live-site links. The primary project filters still focus on five selected cases. Quick find also searches the archive. The old fictional-character exercises are labelled as such. The Carbon Calculator hosted demo was unavailable during verification, so its case links to source instead.
+The archive contains ten smaller projects and four earlier portfolio demos with screenshots, short descriptions, public source links and live-site links. The primary project filters focus on six selected cases. Quick find also searches the archive. The old fictional-character exercises are labelled as such. The Carbon Calculator hosted demo was unavailable during verification, so its case links to source instead.
 
 The long page now changes between a dark opening, a warm paper project section, a cool playground, a light About section and a colored Contact panel. All three palette choices remain available. Images are local WebP files, loaded lazily in cards; there are no live embeds, tracking scripts or new dependencies. [Design research and decisions](DESIGN-NOTES.md).
 
@@ -68,3 +68,5 @@ Added Dice Game to The Playground with a live screenshot, a play link, and the s
 Grouped each featured project's preview, details, and actions inside a card on mobile. By Codex (GPT-6.2 Sol; reasoning: not exposed).
 
 Restored the screenshot-first mobile project cards. By Codex (GPT-6.2 Sol; reasoning: not exposed).
+
+Added Ops Review to Selected work with a browser screenshot, the live demo, and the public source repository.

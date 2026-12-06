@@ -248,7 +248,16 @@ dialog::backdrop { background: #000b; backdrop-filter: blur(7px); }
 .project-copy>p:not(.project-label){max-width:480px;min-height:0}
 .project-art,.compact .project-art{border-radius:12px}
 .project-art.screenshot-art{height:auto;display:block;padding:20px 20px 42px;box-shadow:inset 0 0 0 1px #0000000d}
-.paisa-screenshot{background:#d8d0c7}.drift-screenshot{background:#e4c4d3}
+.paisa-screenshot{background:#d8d0c7}.drift-screenshot{background:#e4c4d3}.ops-review-screenshot{background:#d0dac3}
+@media (min-width: 1001px) {
+  .work-grid:not(.is-filtered) #ops-review {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+  }
+}
 .screenshot-art>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#fff;border-radius:0 0 7px 7px;box-shadow:0 15px 22px #30253325;transition:transform .4s}
 .project-card:hover .screenshot-art>img{transform:translateY(-4px)}
 .screenshot-bar{display:flex;align-items:center;gap:5px;height:28px;padding-inline:10px;background:#f6f4f1;border-radius:7px 7px 0 0;color:#554c55;font:9px var(--mono)}

@@ -9,11 +9,11 @@ test('theme preferences accept only the three supported palettes', () => {
 });
 
 test('project filters preserve all work and separate web products from Python/data work', () => {
-  assert.equal(projects.length, 5);
-  assert.equal(new Set(projects.map(item => item.id)).size, 5);
+  assert.equal(projects.length, 6);
+  assert.equal(new Set(projects.map(item => item.id)).size, 6);
   assert.deepEqual(filterProjects('web').map(item => item.id), ['paisa', 'drift']);
-  assert.deepEqual(filterProjects('data').map(item => item.id), ['carbon', 'sales', 'records']);
-  assert.equal(filterProjects().length, 5);
+  assert.deepEqual(filterProjects('data').map(item => item.id), ['ops-review', 'carbon', 'sales', 'records']);
+  assert.equal(filterProjects().length, 6);
   assert.deepEqual(filterProjects('unknown'), []);
 });
 
@@ -22,7 +22,8 @@ test('quick find supports case-insensitive multiple terms and empty or unmatched
   assert.deepEqual(searchPortfolio('paisa typescript').map(item => item.id), ['paisa']);
   assert.ok(searchPortfolio('mca').some(item => item.id === 'about'));
   assert.ok(searchPortfolio('email').some(item => item.id === 'contact'));
-  assert.equal(searchPortfolio('').length, 25);
+  assert.ok(searchPortfolio('ops review azure').some(item => item.id === 'ops-review'));
+  assert.equal(searchPortfolio('').length, 26);
   assert.deepEqual(searchPortfolio('<script>alert(1)</script>'), []);
 });
 
@@ -54,6 +55,8 @@ test('the static page preserves source links and has a card and case-study contr
     assert.ok(html.includes('data-project-card="' + project.id + '"'));
     assert.ok(html.includes('data-project="' + project.id + '"'));
     assert.ok(html.includes('href="' + (project.source || project.live) + '"'));
+    if (project.live) assert.ok(html.includes('href="' + project.live + '"'));
+    if (project.screenshot) assert.ok(fs.statSync(new URL('../' + project.screenshot, import.meta.url)).size > 0);
   }
   const resume = fs.readFileSync(new URL('../resume.html', import.meta.url), 'utf8');
   assert.ok(![html, resume].some(page => page.includes('https://github.com/Antagonist01/Expense-Tracker')), 'Private source is not presented as a public link');
