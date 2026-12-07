@@ -7,3 +7,9 @@ Applied a stronger distinction between the selected cases, the smaller project p
 Retained the lightweight workflow interaction, keyboard search, case dialogs, filters and motion preferences. Chose readable static project links and local screenshots instead of a mandatory 3D scene or live embeds, so visitors can get to the work on a phone or with reduced motion. The source, content and assets remain original to this portfolio or its owner’s public projects.
 
 By **Codex (GPT-6; reasoning: not exposed)**.
+
+## Hero sculpture — 7 December 2026
+
+The hero now uses one large woven object in place of the orbit diagram, with the four process stages underneath it. [KODE Immersive](https://mobbin.com/sites/sections/4e3f95e7-be97-44a7-8ce8-362ff79c959a) and [MANA Yerba Maté](https://mobbin.com/sites/sections/1bdcc550-68a0-4c2b-b010-473839dbf7bc) were the visual references for a dominant central object with its surrounding controls kept secondary. The exact geometry, stage morphs and position of the stage buttons are original design decisions for this portfolio. No reference images or assets are shipped.
+
+The text and résumé links remain available beside the illustration. The graphic uses the selected palette, accepts a small pointer-driven change of viewing angle, and can be paused from its caption or the footer. Reduced motion renders each chosen shape immediately, with no rotation. Offscreen and hidden-tab rendering stops. A static SVG remains available if canvas cannot run. Browser checks cover 320, 390, 768, 1024 and 1440px, keyboard stage changes, the three themes, stored motion preferences and the canvas fallback.

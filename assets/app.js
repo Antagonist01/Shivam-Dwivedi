@@ -1,4 +1,5 @@
 import { profile, projects, galleryProjects, flow, validTheme, filterProjects, searchPortfolio, contactLink } from './content.js';
+import { createSculpture } from './sculpture.js';
 
 const root = document.documentElement;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -16,7 +17,7 @@ function remember(key, value) {
   try { localStorage.setItem(key, value); } catch { /* Preferences still work in this visit when storage is unavailable. */ }
 }
 
-all('[data-project], [data-open-search], #copy-email, #motion-toggle, .menu-toggle').forEach(button => { button.hidden = false; });
+all('[data-project], [data-open-search], #copy-email, #motion-toggle, [data-motion-toggle], .menu-toggle').forEach(button => { button.hidden = false; });
 one('#year').textContent = String(new Date().getFullYear());
 
 function setTheme(value) {
@@ -35,19 +36,23 @@ all('input[name="theme"]').forEach(input => input.addEventListener('change', () 
 }));
 document.addEventListener('pointerdown', event => { if (!themePicker.contains(event.target)) themePicker.open = false; });
 
-const motionButton = one('#motion-toggle');
+const motionButtons = all('#motion-toggle, [data-motion-toggle]');
 function updateMotionButton() {
   const paused = root.dataset.motion === 'paused';
-  motionButton.setAttribute('aria-pressed', String(paused));
-  one('span', motionButton).textContent = paused ? 'Resume motion' : 'Pause motion';
-  one('use', motionButton).setAttribute('href', paused ? '#i-play' : '#i-pause');
+  motionButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(paused));
+    button.setAttribute('aria-label', paused ? 'Resume motion' : 'Pause motion');
+    const label = one('span', button);
+    if (label) label.textContent = paused ? 'Resume motion' : 'Pause motion';
+    one('use', button).setAttribute('href', paused ? '#i-play' : '#i-pause');
+  });
 }
 updateMotionButton();
-motionButton.addEventListener('click', () => {
+motionButtons.forEach(button => button.addEventListener('click', () => {
   root.dataset.motion = root.dataset.motion === 'paused' ? 'running' : 'paused';
   remember(motionKey, root.dataset.motion);
   updateMotionButton();
-});
+}));
 
 const menuButton = one('.menu-toggle');
 const mobileNav = one('#mobile-nav');
@@ -61,11 +66,14 @@ menuButton.addEventListener('click', () => {
 all('a', mobileNav).forEach(link => link.addEventListener('click', closeMenu));
 window.matchMedia('(min-width: 1001px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
 
-all('[data-flow]').forEach(button => button.addEventListener('click', () => {
+const sculpture = createSculpture(one('#system-sculpture'), root, reducedMotion);
+all('[data-flow]').forEach((button, index) => button.addEventListener('click', () => {
   const stage = flow[button.dataset.flow];
   if (!stage) return;
   all('[data-flow]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   one('.system-map').dataset.flowActive = button.dataset.flow;
+  one('#sculpture-stage').textContent = `0${index + 1} / ${button.dataset.flow.toUpperCase()}`;
+  sculpture.setStage(button.dataset.flow);
   one('#flow-title').textContent = stage.title;
   one('#flow-text').textContent = stage.text;
   one('#flow-tools').textContent = stage.tools;

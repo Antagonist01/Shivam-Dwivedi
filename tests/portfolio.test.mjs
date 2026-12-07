@@ -2,6 +2,27 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
 import { projects, galleryProjects, themes, validTheme, filterProjects, searchPortfolio, contactLink, profile } from '../assets/content.js';
+import { sculpturePoint } from '../assets/sculpture.js';
+
+test('each workflow sculpture is distinct, closed and stays inside its drawing bounds', () => {
+  const shapes = [];
+  for (const stage of ['brief', 'build', 'verify', 'ship']) {
+    const shape = [];
+    for (let strand = 0; strand < 36; strand++) {
+      const v = strand / 36 * Math.PI * 2;
+      const first = sculpturePoint(stage, 0, v);
+      const last = sculpturePoint(stage, Math.PI * 2, v);
+      first.forEach((value, axis) => assert.ok(Math.abs(value - last[axis]) < 1e-9));
+      for (let point = 0; point <= 128; point++) {
+        const position = sculpturePoint(stage, point / 128 * Math.PI * 2, v);
+        assert.ok(position.every(value => Number.isFinite(value) && Math.abs(value) < 205));
+        shape.push(...position);
+      }
+    }
+    shapes.push(JSON.stringify(shape));
+  }
+  assert.equal(new Set(shapes).size, 4);
+});
 
 test('theme preferences accept only the three supported palettes', () => {
   for (const theme of themes) assert.equal(validTheme(theme), theme);

@@ -32,6 +32,8 @@ Violet / Solar uses purple, lilac and pale yellow. Black / Ember uses black and 
 
 Quick find opens with Ctrl+K or Command+K. Search by section, project name or technology. Project dialogs and capability tabs support keyboard navigation. Contact opens a draft in the visitor's email app; this website does not send mail or store submissions.
 
+The opening section has a rotating woven sculpture. Brief, Build, Verify and Ship each select a different form and its process description. Hover adjusts the viewing angle on pointer devices. The pause button beside the sculpture and the footer motion control share one preference. Reduced motion keeps a still illustration, and animation stops outside the viewport or in a hidden tab. The drawing uses the current palette and browser canvas with an SVG fallback, with no additional libraries.
+
 ## Deployment
 
 Publish the `main` branch root with GitHub Pages. `.nojekyll` keeps the assets unchanged. The main page uses relative asset paths so the website works beneath a repository URL. The custom 404 links to the configured repository base.
@@ -70,3 +72,5 @@ Grouped each featured project's preview, details, and actions inside a card on m
 Restored the screenshot-first mobile project cards. By Codex (GPT-6.2 Sol; reasoning: not exposed).
 
 Added Ops Review to Selected work with a browser screenshot, the live demo, and the public source repository.
+
+Replaced the hero orbit diagram with an interactive woven sculpture, moved its stage choices below the drawing, and widened the illustration to reduce the gap beside the headline. Added a nearby motion control while keeping all three palettes and the stage descriptions.

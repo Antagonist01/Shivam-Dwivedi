@@ -67,21 +67,17 @@
         <p class="hero-location">Based in Delhi NCR, India <span aria-hidden="true">/</span> Building with intent.</p>
       </div>
       <figure class="workflow-figure" aria-label="Interactive overview of my engineering process">
-        <div class="figure-caption"><span>How I approach a build</span><span class="figure-hint">Choose a stage</span></div>
+        <div class="figure-caption"><span>How I approach a build</span><button class="icon-button sculpture-motion" data-motion-toggle aria-pressed="false" aria-label="Pause motion" hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button></div>
         <div class="system-map" data-flow-active="brief">
-          <svg class="system-orbits" viewBox="0 0 540 540" fill="none" aria-hidden="true">
-            <circle cx="270" cy="270" r="221" class="orbit outer-orbit"/><circle cx="270" cy="270" r="172" class="orbit inner-orbit"/>
-            <ellipse cx="270" cy="270" rx="216" ry="80" transform="rotate(-36 270 270)" class="orbit diagonal-orbit"/>
-            <path d="M270 48v112M492 270H380M270 492V380M48 270h112" class="map-spokes"/>
-            <path d="M270 48a222 222 0 0 1 222 222" class="orbit-trace"/>
-            <circle cx="270" cy="48" r="5" class="map-dot"/><circle cx="492" cy="270" r="5" class="map-dot"/><circle cx="270" cy="492" r="5" class="map-dot"/><circle cx="48" cy="270" r="5" class="map-dot"/>
-            <path d="M255 270h30M270 255v30" class="map-cross"/>
-          </svg>
-          <div class="system-core" aria-hidden="true"><div class="core-rings"></div><span>IDEA<br><strong>TO IMPACT</strong></span></div>
-          <button class="flow-node flow-brief" data-flow="brief" aria-pressed="true">Brief<span>Understand the work</span></button>
-          <button class="flow-node flow-build" data-flow="build" aria-pressed="false">Build<span>Make it useful</span></button>
-          <button class="flow-node flow-verify" data-flow="verify" aria-pressed="false">Verify<span>Test the boundaries</span></button>
-          <button class="flow-node flow-ship" data-flow="ship" aria-pressed="false">Ship<span>Deliver with care</span></button>
+          <div class="sculpture-label" aria-hidden="true"><span>IDEA → IMPACT</span><span id="sculpture-stage">01 / BRIEF</span></div>
+          <canvas id="system-sculpture" aria-hidden="true" hidden></canvas>
+          <svg class="sculpture-fallback" viewBox="0 0 600 460" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5"><path d="M300 80C540 90 520 380 300 370S70 90 300 80ZM300 100C520 110 500 360 300 350S90 110 300 100ZM300 120C500 130 480 340 300 330S110 130 300 120Z"/><ellipse cx="300" cy="225" rx="205" ry="80" transform="rotate(-35 300 225)"/><ellipse cx="300" cy="225" rx="205" ry="80" transform="rotate(35 300 225)"/></g></svg>
+        </div>
+        <div class="flow-stages" role="group" aria-label="Choose a build stage">
+          <button class="flow-node" data-flow="brief" aria-pressed="true" aria-controls="flow-title flow-text flow-tools"><small>01</small>Brief<span>Understand the work</span></button>
+          <button class="flow-node" data-flow="build" aria-pressed="false" aria-controls="flow-title flow-text flow-tools"><small>02</small>Build<span>Make it useful</span></button>
+          <button class="flow-node" data-flow="verify" aria-pressed="false" aria-controls="flow-title flow-text flow-tools"><small>03</small>Verify<span>Test the boundaries</span></button>
+          <button class="flow-node" data-flow="ship" aria-pressed="false" aria-controls="flow-title flow-text flow-tools"><small>04</small>Ship<span>Deliver with care</span></button>
         </div>
         <figcaption class="workflow-detail" aria-live="polite"><h2 id="flow-title">Start with the actual work.</h2><p id="flow-text">Understand the workflow, the people using it, and the manual steps that get in their way.</p><span id="flow-tools">Requirements · workflow mapping · operational context</span></figcaption>
       </figure>
